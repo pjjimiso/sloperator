@@ -3,6 +3,12 @@
   "model": "openai/gpt-6.1-sol",
   "watcher": {
     "ignore": ["logs/**"]
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 10000
+    },
+    "buffer": 20000
   },
   "permissions": [
     {
