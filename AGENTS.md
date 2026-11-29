@@ -4,6 +4,8 @@
 
 - Run commands from the repository root with `uv` (Python 3.13+). The CLI is
   `uv run sloperator.py <file.slop>`, not an installed `sloperator` command.
+- After every code change, run `uv run ruff format` and `uv run ruff check`.
+  Fix any issues in the changed files and rerun both checks.
 - For validation, use `/validate`; its workflow is in
   `.agents/skills/validate/SKILL.md`. Run `uv run ty check` separately for type checking.
 - Focus a regression run with `uv run pytest tests/test_unary_minus.py -q`;
