@@ -8,6 +8,8 @@
   Fix any issues in the changed files and rerun both checks.
 - For validation, use `/validate`; its workflow is in
   `.agents/skills/validate/SKILL.md`. Run `uv run ty check` separately for type checking.
+- For future comparison tests in `tests/test_comparisons.py`, run
+  `uv run pytest tests/test_comparisons.py -q` from the repository root.
 - Focus a regression run with `uv run pytest tests/test_unary_minus.py -q`;
   append `::test_unary_minus_rejects_booleans` to select that test.
 
