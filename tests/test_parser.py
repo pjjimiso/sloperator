@@ -92,12 +92,34 @@ def test_function_declaration():
     assert isinstance(decl.body.statements[0], Ship)
 
 
+@pytest.mark.parametrize("names", [[], ["a"], ["a", "b", "c"]])
+def test_parameter_lists(names: list[str]):
+    (decl,) = parse_source(f"clanker f({', '.join(names)}) {{ }}")
+    assert isinstance(decl, FunctionDecl)
+    assert [param.lexeme for param in decl.params] == names
+
+
+@pytest.mark.parametrize("values", [[], [1], [1, 2, 3]])
+def test_argument_lists(values: list[int]):
+    expr = only_expression(f"f({', '.join(str(value) for value in values)})✨")
+    assert isinstance(expr, Call)
+    assert len(expr.arguments) == len(values)
+    for argument, value in zip(expr.arguments, values, strict=True):
+        assert isinstance(argument, Literal) and argument.value == value
+
+
 @pytest.mark.parametrize(
     ("source", "line", "message"),
     [
-        ("ship 1✨", 1, "ship is only allowed inside a clanker"),
-        ("{\n    clanker f() { }\n}", 2, "clanker declarations are only allowed at the top level"),
-        ("clanker f(a, a) { }", 1, "duplicate parameter name 'a'"),
+        ("ship 1✨", 1, "ship is only allowed inside a clanker, found 'ship'"),
+        (
+            "{\n    clanker f() { }\n}",
+            2,
+            "clanker declarations are only allowed at the top level, found 'clanker'",
+        ),
+        ("clanker f(a, a) { }", 1, "duplicate parameter name 'a', found 'a'"),
+        ("clanker f(a,\n a) { }", 2, "duplicate parameter name 'a', found 'a'"),
+        ("clanker f(a,) { }", 1, "expected a parameter name after ',', found ')'"),
         ("clanker f() { ship✨ }", 1, "expected an expression, found '✨'"),
         ("slop x = 1", 1, "expected ✨ after variable declaration, but reached end of file"),
         ("slop x✨", 1, "expected '=' after variable name, an initializer is required, found '✨'"),
