@@ -3,6 +3,7 @@
   "model": "openai/gpt-6.1-sol",
   "watcher": {
     "ignore": ["logs/**"]
+  },
   "compaction": {
     "auto": true,
     "keep": {
@@ -30,6 +31,11 @@
       "action": "read",
       "resource": "*.env",
       "effect": "deny"
+    },
+    {
+      "action": "skill",
+      "resource": "create-test-program",
+      "effect": "ask"
     }
   ]
 }
