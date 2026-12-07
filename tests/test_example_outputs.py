@@ -9,7 +9,10 @@ EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
 @pytest.mark.parametrize(
     ("filename", "expected_stdout"),
-    [("equality.slop", "✅\n❌\n❌\n")],
+    [
+        ("equality.slop", "✅\n❌\n❌\n"),
+        ("short-circuit.slop", "❌\n✅\n"),
+    ],
 )
 def test_example_output(filename: str, expected_stdout: str):
     result = run_source((EXAMPLES / filename).read_text(encoding="utf-8"))
